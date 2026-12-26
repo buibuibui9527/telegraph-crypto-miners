@@ -9,12 +9,14 @@ auth:
   type: none
 endpoints:
   - path: /api/live
+    external_path: /api/live
     method: GET
     description: Live Stellar Protocol 30 Soroban RPC health, latest ledger height, and real-time XDR-decoded on-chain state for OrbitGuard PolicyVault (WASM hash, CAP-87 ML-DSA-65 guardian key SHA-256, Agent #1 spend caps, and Escrow #101 status).
     intents:
       - CROSS_CHAIN_STATE_VERIFY_GENERAL
       - ONCHAIN_METRIC_VERIFY_GENERAL
   - path: /api/verify-proofs
+    external_path: /api/verify-proofs
     method: GET
     description: Live cryptographic verification of on-chain Stellar Testnet transactions via Horizon Testnet RPC confirming transaction success status, ledger inclusion, and Soroban WASM integrity.
     intents:
