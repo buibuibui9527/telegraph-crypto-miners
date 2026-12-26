@@ -1,0 +1,27 @@
+version: "1"
+kind: miner
+slug: orbitguard-stellar-verify
+protocol: generic
+name: OrbitGuard Stellar Protocol 30 State & Transaction Verification Miner
+description: Keyless live Stellar Protocol 30 (Soroban) verification miner providing zero-dependency XDR decoded on-chain contract state, CAP-87 ML-DSA-65 post-quantum guardian key verification, 7/7 Horizon Testnet transaction proofs, and continuous hourly SHA-256 hash-chained audit receipts.
+base_url: https://orbitguard-stellar.lushha21.workers.dev
+auth:
+  type: none
+endpoints:
+  - path: /api/live
+    method: GET
+    description: Live Stellar Protocol 30 Soroban RPC health, latest ledger height, and real-time XDR-decoded on-chain state for OrbitGuard PolicyVault (WASM hash, CAP-87 ML-DSA-65 guardian key SHA-256, Agent #1 spend caps, and Escrow #101 status).
+    intents:
+      - CROSS_CHAIN_STATE_VERIFY_GENERAL
+      - ONCHAIN_METRIC_VERIFY_GENERAL
+  - path: /api/verify-proofs
+    method: GET
+    description: Live cryptographic verification of on-chain Stellar Testnet transactions via Horizon Testnet RPC confirming transaction success status, ledger inclusion, and Soroban WASM integrity.
+    intents:
+      - CRYPTO_TRANSFER_VERIFY_GENERAL
+semantics:
+  supported_intents:
+    - CROSS_CHAIN_STATE_VERIFY_GENERAL
+    - ONCHAIN_METRIC_VERIFY_GENERAL
+    - CRYPTO_TRANSFER_VERIFY_GENERAL
+cache_ttl_sec: 60

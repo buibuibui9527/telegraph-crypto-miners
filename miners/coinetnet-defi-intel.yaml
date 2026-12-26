@@ -1,0 +1,27 @@
+version: "1"
+kind: miner
+slug: coinetnet-defi-intel
+protocol: generic
+name: CoinEtnet Live DeFi, Perp Funding & Multi-Chain Telemetry Miner
+description: Keyless live crypto market telemetry from CoinEtnet covering real-time Hyperliquid perpetual funding APRs across 100 markets, spot/mark prices, multi-chain EVM gas (ETH/Base/Arbitrum/Optimism), DeFiLlama stablecoin pegs, and SHA-256 committed 8-hour funding track records.
+base_url: https://coinetnet.lushha21.workers.dev
+auth:
+  type: none
+endpoints:
+  - path: /api/v1/terminal
+    method: GET
+    description: Live JSON snapshot of BTC, ETH, SOL, BNB, XRP, SUI, HYPE, and DOGE mark prices, 100 Hyperliquid perpetual markets, multi-chain EVM gas in gwei, DeFiLlama stablecoin peg health (USDT/USDC/DAI/USDe), and recent DeFi exploit alerts.
+    intents:
+      - CRYPTO_PRICE_USD
+      - ONCHAIN_METRIC_VERIFY_GENERAL
+  - path: /api/v1/funding-track-record
+    method: GET
+    description: SHA-256 cryptographically committed 8-hour Hyperliquid perpetual funding rate APRs, open interest, and crowded long/short squeeze signals for yield and carry verification.
+    intents:
+      - CRYPTO_YIELD_RATE_GENERAL
+semantics:
+  supported_intents:
+    - CRYPTO_PRICE_USD
+    - ONCHAIN_METRIC_VERIFY_GENERAL
+    - CRYPTO_YIELD_RATE_GENERAL
+cache_ttl_sec: 120
