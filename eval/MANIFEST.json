@@ -1,0 +1,156 @@
+{
+  "hackathon": "Telegraph Hackathon — Season II Part 2",
+  "deadlineUtc": "2027-01-01T23:59:59Z",
+  "entrant": {
+    "teamName": "Shao Chen (buibuibui9527)",
+    "githubUsername": "buibuibui9527",
+    "contact": "lushha21@gmail.com",
+    "anjomanEntryId": "94d07f20-2d56-42e2-a90e-b3ce8abdfef0",
+    "anjomanSubmitter": "0xa35e7b10a2383aa659029a9d6610a298a322e458",
+    "anjomanSmartWallet": "0x3cB98dBeCa94C2A895bc7ebcBf7d339A272D479C",
+    "missionIssue": "https://github.com/telegraphprotocol/bounties/issues/202",
+    "repository": "https://github.com/buibuibui9527/telegraph-crypto-miners",
+    "consent": {
+      "showcase": {
+        "text": true,
+        "images": true,
+        "anjoman": true,
+        "tutorials": true,
+        "recordings": false
+      },
+      "buyerIntros": true
+    }
+  },
+  "mcpEvidence": {
+    "package": "@telegraphprotocol/telegraph-protocol-mcp@2.4.4",
+    "network": "https://devnode.telegraphprotocol.com (via https://backend.telegraphprotocol.com, Sepolia Testnet Escrow)",
+    "intent": "SECURITY_REVIEW_GENERAL",
+    "miner": "a1-preflight (id 6255)",
+    "costUsd": 0.01,
+    "dailyLimitUsd": 0.5,
+    "receiptHash": "0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb",
+    "signalHash": "0xe9a5a483f83f1f266ed86616d08eff457cb8be4d87ec3f1e5caee1e31af41baf",
+    "timestampUtc": "2026-12-27T14:50:32.140Z",
+    "doc": "MCP_EVIDENCE.md"
+  },
+  "totals": {
+    "activeIntents": 8,
+    "submittedItems": 63,
+    "verifiedOnAnjomanUtc": "2026-12-27T14:49:00Z"
+  },
+  "batches": [
+    {
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "file": "eval/code_snippet_security_eval.jsonl",
+      "rowsInFile": 10,
+      "submittedCount": 10,
+      "provenance": "Original authored security vulnerability review preference pairs (CWE/OWASP grounded)"
+    },
+    {
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "file": "eval/code_snippet_security_eval_batch2.jsonl",
+      "rowsInFile": 10,
+      "submittedCount": 10,
+      "provenance": "Original authored security review preference pairs — Batch 2 (auth, crypto, deserialization, cloud/SSR)"
+    },
+    {
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "file": "eval/code_snippet_security_eval_batch3.jsonl",
+      "rowsInFile": 10,
+      "submittedCount": 10,
+      "provenance": "Original authored security review preference pairs — Batch 3 (API, container, CI/CD, edge security)"
+    },
+    {
+      "intent": "VULNERABILITY_TRIAGE_GENERAL",
+      "file": "eval/vulnerability_triage_batch1.jsonl",
+      "rowsInFile": 8,
+      "submittedCount": 9,
+      "note": "Combined with vulnerability_triage_batch2.jsonl (10 rows uploaded via inline Material rows; 9/10 admitted & submitted)",
+      "provenance": "Original authored vulnerability triage & multi-CVE prioritization pairs"
+    },
+    {
+      "intent": "VULNERABILITY_TRIAGE_GENERAL",
+      "file": "eval/vulnerability_triage_batch2.jsonl",
+      "rowsInFile": 8,
+      "submittedCount": 0,
+      "note": "Included in the 9 admitted & submitted VULNERABILITY_TRIAGE_GENERAL count above",
+      "provenance": "Original authored multi-CVE prioritization pairs"
+    },
+    {
+      "intent": "CODE_REVIEW_GENERAL",
+      "file": "eval/code_review_batch1.jsonl",
+      "rowsInFile": 8,
+      "submittedCount": 8,
+      "provenance": "Original authored concurrency, precision, and architectural code-review preference pairs"
+    },
+    {
+      "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+      "file": "eval/smart_contract_audit_batch1.jsonl",
+      "rowsInFile": 8,
+      "submittedCount": 6,
+      "provenance": "Original authored Solidity/EVM smart contract audit pairs (ERC-4626, reentrancy, EIP-712, oracles)"
+    },
+    {
+      "intent": "TRANSACTION_RISK_GENERAL",
+      "file": "eval/transaction_risk_batch2.jsonl",
+      "rowsInFile": 10,
+      "submittedCount": 5,
+      "provenance": "Original authored CNP card authorization risk & chargeback probability scoring pairs (5 admitted + 5 needs_review)"
+    },
+    {
+      "intent": "FRAUD_RISK_GENERAL",
+      "file": "eval/fraud_risk_batch1.jsonl",
+      "rowsInFile": 10,
+      "submittedCount": 3,
+      "provenance": "Original authored ATO, promo-abuse, synthetic ID, and escrow-fraud risk pairs (3 admitted + 6 needs_review)"
+    },
+    {
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "file": "eval/code_patch_verify_batch2.jsonl",
+      "rowsInFile": 10,
+      "submittedCount": 1,
+      "provenance": "Original authored mechanical build+test exit-code patch verification pairs (1 admitted + 9 needs_review)"
+    },
+    {
+      "intent": "EMAIL_SECURITY_GENERAL",
+      "file": "eval/email_security_batch1.jsonl",
+      "rowsInFile": 10,
+      "submittedCount": 1,
+      "provenance": "Original authored SPF/DKIM/DMARC alignment, BEC, and quishing pairs (1 admitted + 9 needs_review)"
+    }
+  ],
+  "submittedHashesByIntent": {
+    "SECURITY_REVIEW_GENERAL": [
+      "436b60…e7f3", "6d5f53…cb28", "2bc284…3348", "53cd79…03fd", "a26e2e…2f63",
+      "9863ba…9bf8", "ba60c8…8acc", "211be6…1263", "bfe105…a892", "26b227…9a68",
+      "453206…796d", "238b9f…38a4", "278390…90f1", "676e22…9362", "1b6497…b7de",
+      "82707f…bc65", "1e242d…ec67", "2d42ed…29f8", "b03071…c09d", "519576…35cb",
+      "a41f14…9584", "f97ce0…cdd7", "d6f1fe…ac09", "33b8ee…6422", "3d5891…ad83",
+      "1ba4d0…6bbf", "0fbbdd…09f4", "a9be71…f55b", "db6b3a…0062", "58e810…7892"
+    ],
+    "VULNERABILITY_TRIAGE_GENERAL": [
+      "3dd73c…c532", "fe9c45…9259", "95f3a7…b587", "49a8ab…ade3", "c44730…422e",
+      "029198…fb4b", "e61a70…141c", "b84c45…d46d", "e6d900…0a5a"
+    ],
+    "CODE_REVIEW_GENERAL": [
+      "2c6603…7554", "63004d…7c86", "89cdef…8f27", "ee0312…ca1c",
+      "2963a7…9982", "cd3418…c198", "02bcf9…2102", "29a8c5…2ed6"
+    ],
+    "SMART_CONTRACT_AUDIT_GENERAL": [
+      "345f2e…00c7", "199712…e0c0", "309e0b…d0f9", "ae409d…9cbb",
+      "ffa764…36a4", "d650ea…21c1"
+    ],
+    "TRANSACTION_RISK_GENERAL": [
+      "c82fdf…fe35", "aed7e8…ad75", "05dcf8…d51a", "b6318d…d0b3", "d7de58…1473"
+    ],
+    "FRAUD_RISK_GENERAL": [
+      "1fbbb6…89ae", "358c2b…af24", "d481d4…0a49"
+    ],
+    "CODE_PATCH_VERIFY_GENERAL": [
+      "353d42…a73f"
+    ],
+    "EMAIL_SECURITY_GENERAL": [
+      "fca3aa…a679"
+    ]
+  }
+}

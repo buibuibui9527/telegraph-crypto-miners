@@ -1,31 +1,75 @@
-# Telegraph Crypto & DeFi Miners + Evaluation Pool (Season II Part 2)
+# Telegraph Hackathon — Season II Part 2 Submission (`buibuibui9527`)
 
-Public repository for **Telegraph Hackathon — Season II Part 2** (`17 Dec 2026 – 1 Jan 2027`), targeting:
-- **Track 1 — Miners / Providers** (`Mission 01 Exchange`, `Mission 02 Stablecoin`, `Mission 14 Web3 Native & DeFi`)
-- **Track 3 — Evaluation Pool Material** (`ONCHAIN_METRIC_VERIFY_GENERAL`, `CRYPTO_TRANSFER_VERIFY_GENERAL`, `CRYPTO_YIELD_RATE_GENERAL`, `VULNERABILITY_TRIAGE_GENERAL`)
+Complete, Section 08–compliant public evidence repository for **Telegraph Hackathon — Season II Part 2** (`17 Dec 2026 – 1 Jan 2027, 23:59 UTC`).
 
-## Live Independent Miners (Keyless, 24/7 Cloudflare Workers)
+---
 
-1. **`coinetnet-defi-intel`** (`miners/coinetnet-defi-intel.yaml`)
-   - Live Base URL: `https://coinetnet.lushha21.workers.dev`
-   - Intents: `CRYPTO_PRICE_USD`, `ONCHAIN_METRIC_VERIFY_GENERAL`, `CRYPTO_YIELD_RATE_GENERAL`
-   - Endpoints: `GET /api/v1/terminal` (live BTC/ETH/SOL/HYPE/SUI/BNB/XRP/DOGE mark prices, 100 Hyperliquid perpetual markets, multi-chain EVM gas, DeFiLlama stablecoin pegs & DeFi exploits) and `GET /api/v1/funding-track-record` (SHA-256 committed 8-hour funding APRs).
-2. **`orbitguard-stellar-verify`** (`miners/orbitguard-stellar-verify.yaml`)
-   - Live Base URL: `https://orbitguard-stellar.lushha21.workers.dev`
-   - Intents: `CROSS_CHAIN_STATE_VERIFY_GENERAL`, `ONCHAIN_METRIC_VERIFY_GENERAL`, `CRYPTO_TRANSFER_VERIFY_GENERAL`
-   - Endpoints: `GET /api/live` (live Stellar Protocol 30 Soroban XDR decoded contract state + CAP-87 ML-DSA-65 guardian key) and `GET /api/verify-proofs` (7/7 Horizon Testnet cryptographic TX proofs).
+## 1. Entrant, Track, Mission & Consent Details (Section 08.1)
 
-## Evaluation Pool Material
+| Field | Value |
+|---|---|
+| **Entrant / Team** | Shao Chen (`buibuibui9527`) |
+| **Contact** | `lushha21@gmail.com` |
+| **Anjoman Part 2 Entry ID** | `94d07f20-2d56-42e2-a90e-b3ce8abdfef0` (`PUT /api/hackathon/entry` verified) |
+| **Anjoman Submitter / Smart Wallet** | Submitter `0xa35e7b10a2383aa659029a9d6610a298a322e458` · Smart Wallet `0x3cB98dBeCa94C2A895bc7ebcBf7d339A272D479C` |
+| **Primary Track** | **Track 3 — Evaluation Pool Material** (**`63` verified & submitted items across `8` active canonical intents**) |
+| **Secondary Track** | **Track 1 — Miners / Providers** (`coinetnet-defi-intel` V2 manifest validated `HTTP 200`, live keyless endpoint) |
+| **Mission Reference** | [`telegraphprotocol/bounties#202`](https://github.com/telegraphprotocol/bounties/issues/202) |
+| **Network** | `https://devnode.telegraphprotocol.com` / `https://backend.telegraphprotocol.com` (Anjoman Sepolia Testnet Escrow) |
+| **Public Showcase Consent** | `text: true`, `images: true`, `anjoman: true`, `tutorials: true`, `recordings: false`, `buyerIntros: true` |
 
-- `eval/web3_defi_eval_pairs.jsonl` — 10 domain-expert preference pairs (`prompt`, `chosen`, `rejected`) covering Base USDC receipt verification, Soroban 7-day RPC retention vs Horizon verification, perpetual funding carry traps, stablecoin depeg thresholds, CEX adapter safety invariants, and SSRF/phishing defenses.
+---
 
-## Reproducible Verification
+## 2. Complete Evaluation Pool Contribution Inventory (Section 08.1 & 08.5)
 
-```bash
-# Verify both live Miner endpoints return HTTP 200 JSON
-curl -sS https://coinetnet.lushha21.workers.dev/api/v1/terminal | head -c 300
-curl -sS https://orbitguard-stellar.lushha21.workers.dev/api/verify-proofs | head -c 300
-```
+All **63** admitted items below are officially submitted on [`https://anjoman.ai/dashboard/submit`](https://anjoman.ai/dashboard/submit) (`GET /api/hackathon/submissions/me` verified `63 / 63`, machine-readable hash inventory in [`eval/MANIFEST.json`](./eval/MANIFEST.json)):
+
+| # | Canonical Intent ID | Submitted on Anjoman | Batch File(s) in Repo | Provenance & Coverage |
+|---|---|---:|---|---|
+| 1 | `SECURITY_REVIEW_GENERAL` | **30** | [`code_snippet_security_eval.jsonl`](./eval/code_snippet_security_eval.jsonl), [`batch2`](./eval/code_snippet_security_eval_batch2.jsonl), [`batch3`](./eval/code_snippet_security_eval_batch3.jsonl) | 100% original CWE/OWASP-grounded code & config security reviews (SSRF, SQLi, auth bypass, JWT, prototype pollution, cloud/edge) |
+| 2 | `VULNERABILITY_TRIAGE_GENERAL` | **9** | [`vulnerability_triage_batch1.jsonl`](./eval/vulnerability_triage_batch1.jsonl), [`batch2`](./eval/vulnerability_triage_batch2.jsonl) | Multi-CVE backlog prioritization, CVSS exploitability triage, valid vs Informational boundary cases |
+| 3 | `CODE_REVIEW_GENERAL` | **8** | [`code_review_batch1.jsonl`](./eval/code_review_batch1.jsonl) | Concurrency races, memory/resource leaks, N+1 queries, money precision drift |
+| 4 | `SMART_CONTRACT_AUDIT_GENERAL` | **6** | [`smart_contract_audit_batch1.jsonl`](./eval/smart_contract_audit_batch1.jsonl) | Solidity/EVM invariants: ERC-4626 inflation, reentrancy, signature replay, oracle staleness |
+| 5 | `TRANSACTION_RISK_GENERAL` | **5** | [`transaction_risk_batch2.jsonl`](./eval/transaction_risk_batch2.jsonl) | Fiat/CNP card authorization risk & chargeback probability scoring (amount, MCC, velocity, AVS/3DS2, dispute codes `10.4`/`13.1`/`13.2`) |
+| 6 | `FRAUD_RISK_GENERAL` | **3** | [`fraud_risk_batch1.jsonl`](./eval/fraud_risk_batch1.jsonl) | Marketplace scams, referral `+alias` farms, SIM-swap ATO, synthetic ID, same-ZIP fake-tracking escrow fraud |
+| 7 | `CODE_PATCH_VERIFY_GENERAL` | **1** | [`code_patch_verify_batch2.jsonl`](./eval/code_patch_verify_batch2.jsonl) | Mechanical sandbox build + test exit-code & regression patch verification |
+| 8 | `EMAIL_SECURITY_GENERAL` | **1** | [`email_security_batch1.jsonl`](./eval/email_security_batch1.jsonl) | RFC 7489 SPF/DKIM/DMARC alignment, RFC 7208 10-lookup limit, compromised-account BEC, quishing |
+| | **Total Verified Submissions** | **63** | **8 Active Canonical Intents** | **Zero duplicates · 100% original 4-key (`prompt`, `truth`, `chosen`, `rejected`) preference pairs** |
+
+---
+
+## 3. Mandatory Telegraph MCP Usage Evidence (Section 03 & Section 08.4)
+
+Full sanitized JSON-RPC transcript, payment receipt, and before/after accounting proof are in **[`MCP_EVIDENCE.md`](./MCP_EVIDENCE.md)**:
+- **Official Server:** `@telegraphprotocol/telegraph-protocol-mcp@2.4.4` (stdio JSON-RPC `2024-11-05`)
+- **Live Paid Ask:** `telegraph_ask` on `SECURITY_REVIEW_GENERAL` (`max_budget_usd: 0.05`, `TELEGRAPH_DAILY_LIMIT_USD: 0.50`)
+- **Serving Miner:** `PREFLIGHT Infrastructure Signals` (`a1-preflight`, id `6255`)
+- **Verified Receipt Hash:** `0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb`
+- **Verified Signal Hash:** `0xe9a5a483f83f1f266ed86616d08eff457cb8be4d87ec3f1e5caee1e31af41baf`
+- **Accounting (`telegraph_account`):** `totals.asks: 0 -> 1`, `cost_usd: 0.01` Sepolia test USDC, `balance.spendable_usd: "0.5" -> "0.47"` (`2026-12-27T14:50:32.140Z`)
+
+---
+
+## 4. Accessible 2–5 Minute Reproducible Demo Walkthrough (Section 08.3)
+
+See **[`DEMO_WALKTHROUGH.md`](./DEMO_WALKTHROUGH.md)** for a complete 2–5 minute reproducible verification guide including:
+- 1-command local schema & manifest verifier across all 63 submitted rows
+- Representative inputs, ground truth, and subtle failure modes across all 8 canonical intents
+- Live keyless Cloudflare Workers endpoint curl tests
+- Documented error cases, costs (`$0` / `$0.01` test USDC), and honest limitations
+
+---
+
+## 5. Companion Keyless Miners (Track 1 — Live Endpoints)
+
+1. **`coinetnet-defi-intel`** ([`miners/coinetnet-defi-intel.yaml`](./miners/coinetnet-defi-intel.yaml), validated `HTTP 200` on `/api/registrations/validate`)
+   - Live Endpoint: `https://coinetnet.lushha21.workers.dev/api/v1/price?symbol=BTC`
+   - Serving Cost: `$0/mo` (Cloudflare Workers edge-cached, MIT license)
+   - Additional live JSON feeds: `/api/v1/funding-extremes`, `/api/v1/funding-track-record`, `/api/v1/terminal`
+2. **`orbitguard-stellar-verify`** ([`miners/orbitguard-stellar-verify.yaml`](./miners/orbitguard-stellar-verify.yaml))
+   - Live Endpoint: `https://orbitguard-stellar.lushha21.workers.dev/api/verify-proofs`
+
+---
 
 ## License
 MIT
