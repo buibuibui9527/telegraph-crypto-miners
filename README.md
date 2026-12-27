@@ -13,7 +13,8 @@ Complete, Section 08–compliant public evidence repository for **Telegraph Hack
 | **Anjoman Part 2 Entry ID** | `94d07f20-2d56-42e2-a90e-b3ce8abdfef0` (`PUT /api/hackathon/entry` verified) |
 | **Anjoman Submitter / Smart Wallet** | Submitter `0xa35e7b10a2383aa659029a9d6610a298a322e458` · Smart Wallet `0x3cB98dBeCa94C2A895bc7ebcBf7d339A272D479C` |
 | **Primary Track** | **Track 3 — Evaluation Pool Material** (**`63` verified & submitted items across `8` active canonical intents**) |
-| **Secondary Track** | **Track 1 — Miners / Providers** (`coinetnet-defi-intel` V2 Miner **registered on-chain** on Sepolia — Tx [`0xe61f1a4f...c78e`](https://sepolia.etherscan.io/tx/0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e), `CRYPTO_PRICE_USD`, keyless, `$0.01` floor) |
+| **Secondary Track** | **Track 1 — Miners / Providers** (`coinetnet-defi-intel`, Registry ID **`#7369`**, `CRYPTO_PRICE_USD — Passed`, **officially submitted on `/dashboard/submit`** — Submission ID `6ef27287-6321-43b0-af36-b0797937b08e`, Sepolia Block `12423832` Tx [`0xe61f1a4f...c78e`](https://sepolia.etherscan.io/tx/0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e)) |
+| **Total Official Submissions** | **`64` verified dual-track contributions** on `https://anjoman.ai/dashboard/submit` (**`1` Track 1 Miner + `63` Track 3 Evaluation Pool Material across `8` active intents**) |
 | **Mission Reference** | [`telegraphprotocol/bounties#202`](https://github.com/telegraphprotocol/bounties/issues/202) |
 | **Network** | `https://devnode.telegraphprotocol.com` / `https://backend.telegraphprotocol.com` (Anjoman Sepolia Testnet Escrow) |
 | **Public Showcase Consent** | `text: true`, `images: true`, `anjoman: true`, `tutorials: true`, `recordings: false`, `buyerIntros: true` |
@@ -62,10 +63,11 @@ See **[`DEMO_WALKTHROUGH.md`](./DEMO_WALKTHROUGH.md)** for a complete 2–5 minu
 
 ---
 
-## 5. On-Chain Registered Miner (Track 1 — Live Endpoint)
+## 5. Officially Submitted On-Chain Miner (Track 1 — Live Endpoint)
 
 1. **`coinetnet-defi-intel`** ([`miners/coinetnet-defi-intel.yaml`](./miners/coinetnet-defi-intel.yaml), YAML Hash `0x9317b6a92e0e2e795e89629a09e24fa8218bca0f731be190aa956cb83a038480`)
-   - **On-Chain Sepolia Registration Tx:** https://sepolia.etherscan.io/tx/0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e
+   - **Anjoman Registry ID & Official Submission ID:** Registry `#7369` (`CRYPTO_PRICE_USD — Passed`) · `/dashboard/submit` Submission ID `6ef27287-6321-43b0-af36-b0797937b08e` (`HTTP 201`, missions: `exchange`, `institutional-markets`, `web3-defi`)
+   - **On-Chain Sepolia Registration Tx (Block `12423832`, `status: 0x1`):** https://sepolia.etherscan.io/tx/0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e
    - **Canonical Intent:** `CRYPTO_PRICE_USD` · **Auth:** Keyless · **Floor Price:** `$0.01 USDC` · **Fee Address:** `0x3cB98dBeCa94C2A895bc7ebcBf7d339A272D479C`
    - **Live Endpoint (`HTTP 200` validated):** `https://coinetnet.lushha21.workers.dev/api/v1/price?symbol=BTC`
    - **Serving Cost & License:** `$0/mo` (Cloudflare Workers edge-cached, MIT license)

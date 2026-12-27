@@ -36,7 +36,20 @@
   "totals": {
     "activeIntents": 8,
     "submittedItems": 63,
-    "verifiedOnAnjomanUtc": "2026-12-27T14:49:00Z"
+    "submittedMiners": 1,
+    "totalDualTrackSubmissions": 64,
+    "verifiedOnAnjomanUtc": "2026-12-27T15:49:00Z"
+  },
+  "submittedMiner": {
+    "slug": "coinetnet-defi-intel",
+    "registryId": 7369,
+    "submissionId": "6ef27287-6321-43b0-af36-b0797937b08e",
+    "intent": "CRYPTO_PRICE_USD",
+    "intentCheck": "Passed",
+    "missions": ["exchange", "institutional-markets", "web3-defi"],
+    "sepoliaTx": "0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e",
+    "sepoliaBlock": 12423832,
+    "liveEndpoint": "https://coinetnet.lushha21.workers.dev/api/v1/price?symbol=BTC"
   },
   "batches": [
     {
