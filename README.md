@@ -13,7 +13,7 @@ Complete, Section 08–compliant public evidence repository for **Telegraph Hack
 | **Anjoman Part 2 Entry ID** | `94d07f20-2d56-42e2-a90e-b3ce8abdfef0` (`PUT /api/hackathon/entry` verified) |
 | **Anjoman Submitter / Smart Wallet** | Submitter `0xa35e7b10a2383aa659029a9d6610a298a322e458` · Smart Wallet `0x3cB98dBeCa94C2A895bc7ebcBf7d339A272D479C` |
 | **Primary Track** | **Track 3 — Evaluation Pool Material** (**`63` verified & submitted items across `8` active canonical intents**) |
-| **Secondary Track** | **Track 1 — Miners / Providers** (`coinetnet-defi-intel` V2 manifest validated `HTTP 200`, live keyless endpoint) |
+| **Secondary Track** | **Track 1 — Miners / Providers** (`coinetnet-defi-intel` V2 Miner **registered on-chain** on Sepolia — Tx [`0xe61f1a4f...c78e`](https://sepolia.etherscan.io/tx/0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e), `CRYPTO_PRICE_USD`, keyless, `$0.01` floor) |
 | **Mission Reference** | [`telegraphprotocol/bounties#202`](https://github.com/telegraphprotocol/bounties/issues/202) |
 | **Network** | `https://devnode.telegraphprotocol.com` / `https://backend.telegraphprotocol.com` (Anjoman Sepolia Testnet Escrow) |
 | **Public Showcase Consent** | `text: true`, `images: true`, `anjoman: true`, `tutorials: true`, `recordings: false`, `buyerIntros: true` |
@@ -44,9 +44,11 @@ Full sanitized JSON-RPC transcript, payment receipt, and before/after accounting
 - **Official Server:** `@telegraphprotocol/telegraph-protocol-mcp@2.4.4` (stdio JSON-RPC `2024-11-05`)
 - **Live Paid Ask:** `telegraph_ask` on `SECURITY_REVIEW_GENERAL` (`max_budget_usd: 0.05`, `TELEGRAPH_DAILY_LIMIT_USD: 0.50`)
 - **Serving Miner:** `PREFLIGHT Infrastructure Signals` (`a1-preflight`, id `6255`)
-- **Verified Receipt Hash:** `0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb`
-- **Verified Signal Hash:** `0xe9a5a483f83f1f266ed86616d08eff457cb8be4d87ec3f1e5caee1e31af41baf`
-- **Accounting (`telegraph_account`):** `totals.asks: 0 -> 1`, `cost_usd: 0.01` Sepolia test USDC, `balance.spendable_usd: "0.5" -> "0.47"` (`2026-12-27T14:50:32.140Z`)
+- **Verified Signal Explorer Links (`$0.03` test USDC across 3 miners):**
+  - `a1-preflight`: https://anjoman.ai/dashboard/explore/signals/0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb
+  - `telegraph-intent-miner`: https://anjoman.ai/dashboard/explore/signals/0x706c51f53fca71b39d784c2b53cb79db12477606e6f98144d53266eaf6e91e07
+  - `txlens`: https://anjoman.ai/dashboard/explore/signals/0x294ef2750eb599e6c54a00cdbee889860ce7a9877de005041990b0d92b613159
+- **Accounting (`telegraph_account`):** `totals.asks: 0 -> 1`, `cost_usd: 0.01` (`$0.03` total across 3 calls), `balance.spendable_usd: "0.5" -> "0.47"` (`2026-12-27T14:50:32.140Z`)
 
 ---
 
@@ -60,12 +62,14 @@ See **[`DEMO_WALKTHROUGH.md`](./DEMO_WALKTHROUGH.md)** for a complete 2–5 minu
 
 ---
 
-## 5. Companion Keyless Miners (Track 1 — Live Endpoints)
+## 5. On-Chain Registered Miner (Track 1 — Live Endpoint)
 
-1. **`coinetnet-defi-intel`** ([`miners/coinetnet-defi-intel.yaml`](./miners/coinetnet-defi-intel.yaml), validated `HTTP 200` on `/api/registrations/validate`)
-   - Live Endpoint: `https://coinetnet.lushha21.workers.dev/api/v1/price?symbol=BTC`
-   - Serving Cost: `$0/mo` (Cloudflare Workers edge-cached, MIT license)
-   - Additional live JSON feeds: `/api/v1/funding-extremes`, `/api/v1/funding-track-record`, `/api/v1/terminal`
+1. **`coinetnet-defi-intel`** ([`miners/coinetnet-defi-intel.yaml`](./miners/coinetnet-defi-intel.yaml), YAML Hash `0x9317b6a92e0e2e795e89629a09e24fa8218bca0f731be190aa956cb83a038480`)
+   - **On-Chain Sepolia Registration Tx:** https://sepolia.etherscan.io/tx/0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e
+   - **Canonical Intent:** `CRYPTO_PRICE_USD` · **Auth:** Keyless · **Floor Price:** `$0.01 USDC` · **Fee Address:** `0x3cB98dBeCa94C2A895bc7ebcBf7d339A272D479C`
+   - **Live Endpoint (`HTTP 200` validated):** `https://coinetnet.lushha21.workers.dev/api/v1/price?symbol=BTC`
+   - **Serving Cost & License:** `$0/mo` (Cloudflare Workers edge-cached, MIT license)
+   - **Additional live JSON feeds:** `/api/v1/funding-extremes`, `/api/v1/funding-track-record`, `/api/v1/terminal`
 2. **`orbitguard-stellar-verify`** ([`miners/orbitguard-stellar-verify.yaml`](./miners/orbitguard-stellar-verify.yaml))
    - Live Endpoint: `https://orbitguard-stellar.lushha21.workers.dev/api/verify-proofs`
 
