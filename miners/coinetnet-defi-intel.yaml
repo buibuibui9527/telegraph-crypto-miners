@@ -2,28 +2,63 @@ version: "1"
 kind: miner
 slug: coinetnet-defi-intel
 protocol: generic
-name: CoinEtnet Live DeFi, Perp Funding & Multi-Chain Telemetry Miner
-description: Keyless live crypto market telemetry from CoinEtnet covering real-time Hyperliquid perpetual funding APRs across 100 markets, spot/mark prices, multi-chain EVM gas (ETH/Base/Arbitrum/Optimism), DeFiLlama stablecoin pegs, and SHA-256 committed 8-hour funding track records.
+name: CoinEtnet Live Hyperliquid Spot & Perpetual Price Miner
+description: Keyless live USD price and perpetual funding telemetry across 220+ crypto assets powered by CoinEtnet on Cloudflare Workers and Hyperliquid real-time mark feeds.
 base_url: https://coinetnet.lushha21.workers.dev
 auth:
   type: none
+input_schema:
+  type: object
+  properties:
+    symbol:
+      type: string
+      description: Uppercase crypto ticker symbol (e.g. BTC, ETH, SOL, BNB, XRP, HYPE, SUI).
+  required:
+    - symbol
+output_schema:
+  type: object
+  properties:
+    ok:
+      type: boolean
+    symbol:
+      type: string
+    price_usd:
+      type: number
+    fundingAprPct:
+      type: number
+    openInterestUsd:
+      type: number
+    updatedAt:
+      type: string
+  required:
+    - price_usd
 endpoints:
-  - path: /api/v1/terminal
-    external_path: /api/v1/terminal
+  - path: /api/v1/price
+    external_path: /api/v1/price
     method: GET
-    description: Live JSON snapshot of BTC, ETH, SOL, BNB, XRP, SUI, HYPE, and DOGE mark prices, 100 Hyperliquid perpetual markets, multi-chain EVM gas in gwei, DeFiLlama stablecoin peg health (USDT/USDC/DAI/USDe), and recent DeFi exploit alerts.
+    description: Returns live USD mark price, 24h change, 8h/annualized perpetual funding APR, and open interest for the requested crypto asset symbol.
     intents:
       - CRYPTO_PRICE_USD
-      - ONCHAIN_METRIC_VERIFY_GENERAL
-  - path: /api/v1/funding-track-record
-    external_path: /api/v1/funding-track-record
-    method: GET
-    description: SHA-256 cryptographically committed 8-hour Hyperliquid perpetual funding rate APRs, open interest, and crowded long/short squeeze signals for yield and carry verification.
-    intents:
-      - CRYPTO_YIELD_RATE_GENERAL
+    params:
+      query:
+        required:
+          - name: symbol
+            type: string
+            intents:
+              - "*"
+            description: Uppercase crypto ticker symbol, e.g. BTC, ETH, SOL, BNB, XRP.
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /api/v1/price
+    input:
+      symbol:
+        from: symbol
+        how: Uppercase crypto asset ticker symbol such as BTC, ETH, SOL, BNB, or XRP.
+    output:
+      price_usd:
+        path: price_usd
+        unit: US dollars
 semantics:
   supported_intents:
     - CRYPTO_PRICE_USD
-    - ONCHAIN_METRIC_VERIFY_GENERAL
-    - CRYPTO_YIELD_RATE_GENERAL
-cache_ttl_sec: 120
+cache_ttl_sec: 60
