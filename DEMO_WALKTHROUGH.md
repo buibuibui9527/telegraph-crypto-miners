@@ -52,7 +52,7 @@ curl -sS "https://orbitguard-stellar.lushha21.workers.dev/api/verify-proofs" | h
 
 ## Step 4 — Reproduce the Live Telegraph MCP Call (~45 seconds)
 
-Full sanitized transcript, receipt hash (`0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb`), signal hash (`0xe9a5a483f83f1f266ed86616d08eff457cb8be4d87ec3f1e5caee1e31af41baf`), and before/after `telegraph_account` proof (`asks: 0 -> 1`, `cost_usd: 0.01`, `daily_limit_usd: 0.5`) are documented in [`MCP_EVIDENCE.md`](./MCP_EVIDENCE.md).
+Full sanitized transcript, receipt hash (`0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb`), signal hash (`0xe9a5a483f83f1f266ed86616d08eff457cb8be4d87ec3f1e5caee1e31af41baf`), and before/after `telegraph_account` proof (**1** live `telegraph_ask` across **3** providers, `totals.asks: 0 -> 1`, returned `cost_usd: 0.01`, temporary hold `balance.not_yet_charged_usd: "0.03"`, `balance.spendable_usd: "0.5" -> "0.47"`, `balance.total_usd: "0.5"`) are documented in [`MCP_EVIDENCE.md`](./MCP_EVIDENCE.md).
 
 ---
 
@@ -68,4 +68,4 @@ Full sanitized transcript, receipt hash (`0xd9162962b53cdfd404ed7eab266460a86938
    - Live Telegraph MCP verification ask: **`$0.01` Sepolia test USDC** (from `$0.50` free testnet Escrow deposit; `$0.00` real fiat/mainnet spend)
 3. **Limitations:**
    - Several uploaded rows across `CODE_PATCH_VERIFY_GENERAL`, `EMAIL_SECURITY_GENERAL`, `TRANSACTION_RISK_GENERAL`, and `FRAUD_RISK_GENERAL` remain in `needs_review` (Quarantine) awaiting human/committee review; only the **63 admitted & submitted** items are counted in our verified total.
-   - `coinetnet-defi-intel` V2 Miner (`miners/coinetnet-defi-intel.yaml`) passed `POST /api/registrations/validate` (`HTTP 200`, `valid: true`) earlier; on-chain registration was previously blocked by Sepolia Paymaster `HTTP 500` (`ref 6bc73dd7`) and is re-checked as Paymaster funding recovers.
+   - `coinetnet-defi-intel` V2 Miner (`miners/coinetnet-defi-intel.yaml`, YAML Hash `0x9317b6a92e0e2e795e89629a09e24fa8218bca0f731be190aa956cb83a038480`) passed `POST /api/registrations/validate` (`HTTP 200`, `valid: true`), was temporarily blocked during an earlier Sepolia Paymaster `HTTP 500` (`ref 6bc73dd7`), and is now **RESOLVED & COMPLETED**: on-chain registration succeeded in Sepolia Block `12423832` (`status: 0x1`, Tx [`0xe61f1a4f...c78e`](https://sepolia.etherscan.io/tx/0xe61f1a4fa8e0777e9a0d5f52a202289cc679dd9e616988b579e50274d132c78e)), registered as **Miner `#7369`** (`CRYPTO_PRICE_USD — Passed`), and officially submitted on `/dashboard/submit` (**Submission ID `6ef27287-6321-43b0-af36-b0797937b08e`**, `HTTP 201`) — bringing total official dual-track submissions to **64** (**1** Track 1 Miner + **63** Track 3 Evaluation Pool items).
