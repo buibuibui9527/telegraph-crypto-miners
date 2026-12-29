@@ -93,7 +93,7 @@ JSON-RPC sequence executed over stdio:
 
 ## 4. Verifiable On-Chain Signal Explorer Links & Accounting Proof
 
-Total receipt settled via Anjoman Escrow (`$0.0300` Sepolia test USDC across 3 `SECURITY_REVIEW_GENERAL` providers, `$0.0100` each):
+Verifiable Anjoman Signal Explorer links from **1** live `telegraph_ask` across **3** `SECURITY_REVIEW_GENERAL` providers (`$0.01` returned `totals.cost_usd` / `recent_asks[0].cost_usd`; `$0.03` temporary hold in `balance.not_yet_charged_usd`, `balance.total_usd` unchanged at `"0.5"` pending final settlement):
 1. **`a1-preflight`**: https://anjoman.ai/dashboard/explore/signals/0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb
 2. **`telegraph-intent-miner`**: https://anjoman.ai/dashboard/explore/signals/0x706c51f53fca71b39d784c2b53cb79db12477606e6f98144d53266eaf6e91e07
 3. **`txlens`**: https://anjoman.ai/dashboard/explore/signals/0x294ef2750eb599e6c54a00cdbee889860ce7a9877de005041990b0d92b613159
