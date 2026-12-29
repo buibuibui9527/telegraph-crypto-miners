@@ -1,6 +1,6 @@
 # Telegraph MCP Usage Evidence (Section 03 & Section 08.4)
 
-This document records a **real, live, paid, settled mission-related request** executed through the official **Telegraph Protocol MCP Server** (`@telegraphprotocol/telegraph-protocol-mcp@2.4.4`) installed from the Anjoman Integrations catalog, with explicit spending caps and full before/after accounting proof.
+This document records a **real, live, executed (with $0.03 temporary balance hold; final settlement pending) mission-related request** executed through the official **Telegraph Protocol MCP Server** (`@telegraphprotocol/telegraph-protocol-mcp@2.4.4`) installed from the Anjoman Integrations catalog, with explicit spending caps and full before/after accounting proof.
 
 > **Security & Privacy Note:** All API keys are strictly redacted (`anjoman_0pq0GOrv***REDACTED***`). No secrets, private keys, or protected personal data are exposed in this repository.
 
@@ -39,7 +39,7 @@ JSON-RPC sequence executed over stdio:
 
 ---
 
-## 3. Mission-Related `telegraph_ask` Request & Actual Settled Result
+## 3. Mission-Related `telegraph_ask` Request & Actual Returned Result
 
 ### Request (`tools/call` -> `telegraph_ask`)
 ```json
