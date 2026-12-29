@@ -45,11 +45,11 @@ Full sanitized JSON-RPC transcript, payment receipt, and before/after accounting
 - **Official Server:** `@telegraphprotocol/telegraph-protocol-mcp@2.4.4` (stdio JSON-RPC `2024-11-05`)
 - **Live Paid Ask:** `telegraph_ask` on `SECURITY_REVIEW_GENERAL` (`max_budget_usd: 0.05`, `TELEGRAPH_DAILY_LIMIT_USD: 0.50`)
 - **Serving Miner:** `PREFLIGHT Infrastructure Signals` (`a1-preflight`, id `6255`)
-- **Verified Signal Explorer Links (`$0.03` test USDC across 3 miners):**
+- **Verified Signal Explorer Links (1 live `telegraph_ask` across 3 `SECURITY_REVIEW_GENERAL` providers):**
   - `a1-preflight`: https://anjoman.ai/dashboard/explore/signals/0xd9162962b53cdfd404ed7eab266460a869386ccda5d309eda6c7fa227eb634eb
   - `telegraph-intent-miner`: https://anjoman.ai/dashboard/explore/signals/0x706c51f53fca71b39d784c2b53cb79db12477606e6f98144d53266eaf6e91e07
   - `txlens`: https://anjoman.ai/dashboard/explore/signals/0x294ef2750eb599e6c54a00cdbee889860ce7a9877de005041990b0d92b613159
-- **Accounting (`telegraph_account`):** `totals.asks: 0 -> 1`, `cost_usd: 0.01` (`$0.03` total across 3 calls), `balance.spendable_usd: "0.5" -> "0.47"` (`2026-12-27T14:50:32.140Z`)
+- **Accounting (`telegraph_account`):** **1** live ask (`totals.asks: 0 -> 1`) routed across **3** providers; returned `totals.cost_usd: 0.01` (`limits.spent_today_usd: 0.01`, `recent_asks[0].cost_usd: 0.01`), temporary escrow hold `balance.not_yet_charged_usd: "0.03"`, `balance.spendable_usd: "0.5" -> "0.47"`, `balance.total_usd: "0.5"` (`2026-12-27T14:50:32.140Z` — hold not yet marked finally settled)
 
 ---
 
